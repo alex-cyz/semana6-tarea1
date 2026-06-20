@@ -1,0 +1,57 @@
+<div class="home-wrapper">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">🏠 Portal Seguro</div>
+    <div class="nav-user">
+      <span class="nav-username">👤 {{ username() }}</span>
+      <button class="btn-logout" (click)="logout()">Cerrar sesión</button>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main class="main-content">
+    <div class="welcome-card">
+      <h1>¡Bienvenido, <span class="highlight">{{ username() }}</span>!</h1>
+      <p>Has iniciado sesión correctamente. Tu nombre está almacenado en <strong>localStorage</strong>.</p>
+
+      <!-- Info de localStorage -->
+      <div class="info-box">
+        <h3>📦 Datos en localStorage</h3>
+        <div class="data-row">
+          <span class="data-key">auth_username</span>
+          <span class="data-value">{{ username() }}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-key">auth_token</span>
+          <span class="data-value token-preview">JWT almacenado ✓</span>
+        </div>
+      </div>
+
+      <!-- Validación de sesión -->
+      <div class="validate-section">
+        <h3>🔒 Validación de sesión desde el backend</h3>
+        <p>Llama al endpoint protegido <code>GET /api/auth/validate</code> enviando el JWT.</p>
+        <button
+          class="btn-validate"
+          (click)="validateSession()"
+          [disabled]="validating()">
+          {{ validating() ? 'Validando...' : 'Validar sesión con el backend' }}
+        </button>
+
+        @if (sessionValidated() && sessionInfo()) {
+          <div class="session-result success">
+            <p>✅ {{ sessionInfo()!.message }}</p>
+            <p><strong>Usuario confirmado:</strong> {{ sessionInfo()!.username }}</p>
+            <p><strong>Validado en:</strong> {{ sessionInfo()!.validatedAt | date:'medium' }}</p>
+          </div>
+        }
+
+        @if (sessionError()) {
+          <div class="session-result error">
+            <p>❌ {{ sessionError() }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </main>
+</div>
